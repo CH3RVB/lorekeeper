@@ -62,7 +62,7 @@ class QueueSubmissionController extends Controller {
 
         $queue = Queue::find($id);
         if ($queue->staff_rank_id && !in_array(Auth::user()->rank_id, $queue->staff_rank_id)) abort(404);
-        
+
         $submissions = QueueSubmission::with('queue')->where('queue_id', $id)->where('status', $status ? ucfirst($status) : 'Pending');
         $data = $request->only(['sort']);
         if (isset($data['sort'])) {
@@ -107,7 +107,7 @@ class QueueSubmissionController extends Controller {
             'itemsrow'         => Item::all()->keyBy('id'),
             'page'             => 'submission',
             'characters'       => Character::visible(Auth::user() ?? null)->myo(0)->orderBy('slug', 'DESC')->get()->pluck('fullName', 'slug')->toArray(),
-        ] + $queue->service->getActData($queue) + ($submission->status == 'Pending' ? [
+        ] + $queue->service->getActData($queue, $submission) + ($submission->status == 'Pending' ? [
             'count'               => QueueSubmission::where('queue_id', $submission->queue_id)->where('status', 'Approved')->where('user_id', $submission->user_id)->count(),
         ] : []));
     }

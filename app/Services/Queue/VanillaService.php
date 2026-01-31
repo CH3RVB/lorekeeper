@@ -27,7 +27,7 @@ class VanillaService extends Service
      *
      * @return array
      */
-    public function getActData($queue)
+    public function getActData($queue, $submission)
     {
         return [
         ];
