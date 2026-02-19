@@ -283,4 +283,13 @@ class QueueSubmission extends Model
         return $rewards;
     }
 
+    /**
+     * Get the data associated with the tag.
+     *
+     * @return mixed
+     */
+    public function getData() {
+        if(!$this->data) return null;
+        return $this->queue->service->getSubmissionData($this->queue, $this, $this->data['queue']);
+    }
 }

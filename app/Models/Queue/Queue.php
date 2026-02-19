@@ -580,4 +580,14 @@ class Queue extends Model {
     public function getCharacterRewardItemsAttribute() {
         return parseAssetData($this->output['characters']);
     }
+
+    /**
+     * Get the data associated with the tag.
+     *
+     * @return mixed
+     */
+    public function getData() {
+        if(!$this->data) return null;
+        return $this->service->getData($this->data);
+    }
 }
