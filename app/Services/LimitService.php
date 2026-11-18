@@ -52,17 +52,33 @@ class LimitService extends Service {
                 flash('Deleted '.count($limits).' old limits.')->success();
             }
 
+            // build data object
+            $rewardableData = [];
+            if (isset($data['data'])) {
+                foreach ($data['data'] as $name => $values) {
+                    if (is_array($values)) {
+                        foreach ($values as $k => $v) {
+                            $rewardableData[$k][$name] = $v;
+                        }
+                    } else {
+                        $rewardableData[$name] = $values;
+                    }
+                }
+            }
+
             if (isset($data['limit_type'])) {
                 foreach ($data['limit_type'] as $key => $type) {
                     $limit = new Limit([
-                        'object_model'     => $object_model,
-                        'object_id'        => $object_id,
-                        'limit_type'       => $data['limit_type'][$key],
-                        'limit_id'         => $data['limit_id'][$key],
-                        'quantity'         => $data['quantity'][$key],
-                        'debit'            => $data['debit'][$key],
-                        'is_unlocked'      => $data['is_unlocked'],
-                        'is_auto_unlocked' => $data['is_auto_unlocked'],
+                        'object_model'         => $object_model,
+                        'object_id'            => $object_id,
+                        'limit_type'           => $data['limit_type'][$key],
+                        'limit_id'             => $data['limit_id'][$key],
+                        'quantity'             => $data['quantity'][$key],
+                        'debit'                => $data['debit'][$key],
+                        'is_unlocked'          => $data['is_unlocked'],
+                        'is_auto_unlocked'     => $data['is_auto_unlocked'],
+                        'recipient_type'       => $data['recipient_type'][$key] ?? 'User',
+                        'data'                 => $rewardableData[$key] ?? (count($rewardableData) > 0 ? $rewardableData : null),
                     ]);
 
                     if (!$limit->save()) {
