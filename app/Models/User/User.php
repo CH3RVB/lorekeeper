@@ -18,6 +18,7 @@ use App\Models\Gallery\GallerySubmission;
 use App\Models\Item\Item;
 use App\Models\Item\ItemLog;
 use App\Models\Limit\UserUnlockedLimit;
+use App\Models\Milestone;
 use App\Models\Notification;
 use App\Models\Rank\Rank;
 use App\Models\Report\Report;
@@ -248,6 +249,14 @@ class User extends Authenticatable implements MustVerifyEmail {
      */
     public function unlockedLimits() {
         return $this->hasMany(UserUnlockedLimit::class);
+    }
+
+         /**
+     * Get the user's completed collections.
+     */
+    public function milestones()
+    {
+        return $this->belongsToMany(Milestone::class, 'user_milestones')->withPivot('id', 'milestone_id');
     }
 
     /**********************************************************************************************
@@ -796,5 +805,11 @@ class User extends Authenticatable implements MustVerifyEmail {
 
             return array_sum($count);
         });
+    }
+
+     public function getIncompletedMilestonesAttribute()
+    {
+        return Milestone::visible()->whereNotIn('id', UserMilestone::where('user_id',$this->id)->pluck('milestone_id')->unique());
+
     }
 }

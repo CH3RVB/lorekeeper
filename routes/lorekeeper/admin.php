@@ -278,6 +278,14 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('limits/create', 'LimitController@postCreateEditLimit');
     Route::post('limits/edit/{id?}', 'LimitController@postCreateEditLimit');
     Route::post('limits/delete/{id}', 'LimitController@postDeleteLimit');
+
+        Route::get('milestones', 'MilestoneController@getMilestoneIndex');
+    Route::get('milestones/create', 'MilestoneController@getCreateMilestone');
+    Route::get('milestones/edit/{id}', 'MilestoneController@getEditMilestone');
+    Route::get('milestones/delete/{id}', 'MilestoneController@getDeleteMilestone');
+    Route::post('milestones/create', 'MilestoneController@postCreateEditMilestone');
+    Route::post('milestones/edit/{id?}', 'MilestoneController@postCreateEditMilestone');
+    Route::post('milestones/delete/{id}', 'MilestoneController@postDeleteMilestone');
 });
 
 // PAGES

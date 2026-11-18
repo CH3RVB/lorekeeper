@@ -9,6 +9,7 @@ use App\Models\Feature\Feature;
 use App\Models\Feature\FeatureCategory;
 use App\Models\Item\Item;
 use App\Models\Item\ItemCategory;
+use App\Models\Milestone;
 use App\Models\Rarity;
 use App\Models\Shop\Shop;
 use App\Models\Species\Species;
@@ -654,6 +655,147 @@ class WorldController extends Controller {
 
         return view('world.character_categories', [
             'categories' => $query->visible(Auth::user() ?? null)->orderBy('sort', 'DESC')->orderBy('id')->paginate(20)->appends($request->query()),
+        ]);
+    }
+
+    /**
+ * Shows the milestones page.
+ *
+ * @return \Illuminate\Contracts\Support\Renderable
+ */
+    public function getMilestones(Request $request)
+    {
+        $query = Milestone::visible(Auth::user() ?? null);
+
+        $data = $request->only(['milestone', 'category_id', 'subcategory_id', 'milestone_type', 'sort']);
+
+        if (isset($data['category_id'])) {
+            if ($data['category_id'] == 'withoutOption') {
+                $query->whereNull('category_id');
+            } else {
+                $query->where('category_id', $data['category_id']);
+            }
+        }
+
+        /*
+            if (isset($data['subcategory_id'])) {
+                if ($data['subcategory_id'] == 'withoutOption') {
+                    $query->whereNull('subcategory_id');
+                } else {
+                    $query->where('subcategory_id', $data['subcategory_id']);
+                }
+            }
+        */
+
+        if (isset($data['milestone'])) {
+            $query->where('milestone', 'LIKE', '%' . $data['milestone'] . '%');
+        }
+
+        if (isset($data['milestone_type'])) {
+            $query->where('milestone_type', $data['milestone_type']);
+        }
+
+        if (isset($data['sort'])) {
+            switch ($data['sort']) {
+                case 'alpha':
+                    $query->sortAlphabetical();
+                    break;
+                case 'alpha-reverse':
+                    $query->sortAlphabetical(true);
+                    break;
+                case 'category':
+                    $query->sortCategory($data['milestone_type'] ?? null);
+                    break;
+                case 'newest':
+                    $query->sortNewest();
+                    break;
+                case 'oldest':
+                    $query->sortOldest();
+                    break;
+            }
+        } else {
+            $query->sortAlphabetical();
+        }
+
+        $mss    = config('lorekeeper.milestones');
+        $result = [];
+        foreach ($mss as $ms => $msData) {
+            $result[$ms] = $msData['name'];
+        }
+
+        return view('world.milestones', [
+            'milestones'      => $query->orderBy('id')->paginate(20)->appends($request->query()),
+            'milestone_types' => $result,
+            'categories'      => ['withoutOption' => 'Without Category'] + ItemCategory::visible(Auth::user() ?? null)->orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+        ]);
+    }
+
+    /**
+     * Shows an individual milestone's page.
+     *
+     * @param int $id
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getMilestone($id)
+    {
+        $milestone = Milestone::where('id', $id)->visible(Auth::user() ?? null)->first();
+
+        if (! $milestone) {
+            abort(404);
+        }
+        if ($milestone->category && ! $milestone->category->is_visible) {
+            if (Auth::check() ? ! Auth::user()->isStaff : true) {
+                abort(404);
+            }
+        }
+
+        return view('world.milestone_page', ['milestone' => $milestone]);
+
+    }
+
+    /**
+     * get milestone categories for search and creation
+     */
+    public function getMilestoneCategory(Request $request)
+    {
+        $type = $request->input('type');
+        if ($type) {
+            // get base modal from type using asset helper
+            $model = getAssetModelString(strtolower($type));
+
+            //is admin panel
+            $create = $request->input('create');
+            // check if categories exist for this model ($model.'Category')
+            $categoryClass = $model . 'Category';
+
+            $conf = config('lorekeeper.milestones.' . $type);
+            if (class_exists($categoryClass)) {
+                $categories = $categoryClass::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray();
+            } elseif ($conf && isset($conf['path'])) {
+                $path = $conf['path'] . 'Category';
+                //check if path is defined to get from
+                if (class_exists($path)) {
+                    $categories = $path::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray();
+                }
+            }
+        }
+        //failsafe
+        if (! isset($categories)) {
+            $categories = [null => 'No Category'];
+        }
+        if (isset($create) && $create) {
+            $prefix = [null => 'No Category'];
+        } else {
+            $prefix = [null => 'Any Category', 'withoutOption' => 'Without Category'];
+        }
+
+        $cat = $request->input('cat');
+
+        return view('world.milestone_categories', [
+            'categories' => $prefix + $categories,
+            'preset'     => (isset($cat) && $cat) ? $cat : null,
+            'create'     => (isset($create) && $create) ? true : false,
         ]);
     }
 }

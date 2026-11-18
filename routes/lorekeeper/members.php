@@ -282,3 +282,12 @@ Route::group(['prefix' => 'limits'], function () {
 
 // RAFFLE SELF ENTRY - NEWT
 Route::post('raffles/enter/{id}', 'RaffleController@postSelfEnter');
+
+/**************************************************************************************************
+    Milestones
+**************************************************************************************************/
+
+Route::group(['prefix' => 'milestones', 'namespace' => 'Users'], function () {
+    Route::get('/', 'MilestoneController@getIndex');
+    Route::post('claim/{id}', 'MilestoneController@postCompleteMilestone');
+});
