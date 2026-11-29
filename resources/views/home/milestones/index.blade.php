@@ -73,7 +73,7 @@
                                             @if (isset($categoryItems->first()->category))
                                                 <p>Your unique {{ strtolower($type) }} count for {!! $categoryItems->first()->category->displayName !!}:
                                                     <strong>
-                                                        @if (!config('lorekeeper.milestones.' . $type)['override_key'])
+                                                        @if (!isset(config('lorekeeper.milestones.' . $type)['override_key']))
                                                             {{ count($iC[$type]->whereRelation(strtolower($type), strtolower($type) . '_category_id', $categoryItems->first()->category->id)->get()->unique(strtolower($type . '_id'))) }}
                                                         @else
                                                             @if ($type == 'Currency')
