@@ -43,7 +43,7 @@
                             <a class="dropdown-item" href="{{ url('bank') }}">
                                 Bank
                             </a>
-                             <a class="dropdown-item" href="{{ url('milestones') }}">
+                            <a class="dropdown-item" href="{{ url('milestones') }}">
                                 Milestones
                             </a>
                             <div class="dropdown-divider"></div>
