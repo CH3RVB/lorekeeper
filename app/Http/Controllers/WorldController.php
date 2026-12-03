@@ -657,15 +657,15 @@ class WorldController extends Controller {
         ]);
     }
 
-        /**
+    /**
      * Shows an individual item's page.
      *
-     * @param int $id
+     * @param int   $id
+     * @param mixed $type
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getRecordItem($id, $type = 'viewer')
-    {
+    public function getRecordItem($id, $type = 'viewer') {
         if ($type == 'viewer') {
             $user = Auth::user();
         } else {
@@ -673,18 +673,17 @@ class WorldController extends Controller {
         }
         $item = Item::where('id', $id)->released(Auth::user() ?? null)->with('category')->first();
 
-        if (! $item) {
+        if (!$item) {
             abort(404);
         }
 
-        $check     = ! $user->items()->where('item_id', $item->id)->exists();
+        $check = !$user->items()->where('item_id', $item->id)->exists();
         $completed = 0;
 
         $allDone = false;
         if ($item->children->count()) {
-
             foreach ($item->children as $child) {
-                $checkChild = ! $user->items()->where('item_id', $child->id)->exists();
+                $checkChild = !$user->items()->where('item_id', $child->id)->exists();
                 if ($checkChild == false) {
                     $completed = $completed + 1;
                 }
