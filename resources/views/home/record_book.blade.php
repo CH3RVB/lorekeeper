@@ -32,7 +32,7 @@
                 @foreach ($categoryItems as $item)
                     <div class="col-md-2 col-4 text-center inventory-stack" data-id="{{ $item->id }}">
                         <a href="{{ $item->idUrl }}">
-                           @php
+                            @php
                                 $check = !$user->items()->where('item_id', $item->id)->exists();
 
                                 $completed = 0;
