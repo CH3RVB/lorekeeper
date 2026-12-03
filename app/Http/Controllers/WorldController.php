@@ -656,4 +656,50 @@ class WorldController extends Controller {
             'categories' => $query->visible(Auth::user() ?? null)->orderBy('sort', 'DESC')->orderBy('id')->paginate(20)->appends($request->query()),
         ]);
     }
+
+        /**
+     * Shows an individual item's page.
+     *
+     * @param int $id
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getRecordItem($id, $type = 'viewer')
+    {
+        if ($type == 'viewer') {
+            $user = Auth::user();
+        } else {
+            $user = User::where('name', $type)->first();
+        }
+        $item = Item::where('id', $id)->released(Auth::user() ?? null)->with('category')->first();
+
+        if (! $item) {
+            abort(404);
+        }
+
+        $check     = ! $user->items()->where('item_id', $item->id)->exists();
+        $completed = 0;
+
+        $allDone = false;
+        if ($item->children->count()) {
+
+            foreach ($item->children as $child) {
+                $checkChild = ! $user->items()->where('item_id', $child->id)->exists();
+                if ($checkChild == false) {
+                    $completed = $completed + 1;
+                }
+            }
+            if ($completed == $item->children->count()) {
+                $allDone = true;
+            }
+        }
+
+        return view('home.record_item', [
+            'item'      => $item,
+            'user'      => $user,
+            'check'     => $check,
+            'completed' => $completed,
+            'allDone'   => $allDone,
+        ]);
+    }
 }
