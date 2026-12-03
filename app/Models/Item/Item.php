@@ -18,6 +18,7 @@ class Item extends Model {
     protected $fillable = [
         'item_category_id', 'name', 'has_image', 'description', 'parsed_description', 'allow_transfer',
         'data', 'reference_url', 'artist_alias', 'artist_url', 'artist_id', 'is_released', 'hash', 'is_deletable',
+        'is_recorded',
     ];
 
     protected $appends = ['image_url'];

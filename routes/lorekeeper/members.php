@@ -279,3 +279,6 @@ Route::group(['prefix' => 'rewards'], function () {
 
 // RAFFLE SELF ENTRY - NEWT
 Route::post('raffles/enter/{id}', 'RaffleController@postSelfEnter');
+Route::group(['prefix' => 'record-book', 'namespace' => 'Users'], function () {
+    Route::get('/', 'InventoryController@getRecordBook');
+});

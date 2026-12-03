@@ -490,4 +490,34 @@ class UserController extends Controller {
             'favorites'  => $this->user->characters->count() ? GallerySubmission::whereIn('id', $userFavorites)->whereIn('id', GalleryCharacter::whereIn('character_id', $userCharacters)->pluck('gallery_submission_id')->toArray())->visible(Auth::user() ?? null)->with('collaborators', 'participants')->favoritedCount(Auth::user() ?? null)->withCommentCount()->orderBy('created_at', 'DESC')->paginate(20)->appends($request->query()) : null,
         ]);
     }
+
+    /**
+     * Shows a user's record collection.
+     *
+     * @param mixed $name
+     */
+    public function getUserRecordBook(Request $request, $name) {
+        $user = $this->user;
+        $categories = ItemCategory::visible(Auth::check() ? Auth::user() : null)->orderBy('sort', 'DESC')->get();
+        $items = count($categories) ?
+                Item::released()->where('is_recorded', 1)
+                    ->orderByRaw('FIELD(item_category_id,'.implode(',', $categories->pluck('id')->toArray()).')')
+                    ->orderBy('name')
+                    ->get()
+                    ->groupBy('item_category_id') :
+                Item::released()->where('is_recorded', 1)
+                    ->orderBy('name')
+                    ->get()
+                    ->groupBy('item_category_id');
+        // exclude items that have a category that is not recorded
+        $items = $items->filter(function ($value, $key) {
+            return $value->first()->category ? $value->first()->category->is_recorded : true;
+        });
+
+        return view('user.record_book', [
+            'user'       => $user,
+            'categories' => $categories->keyBy('id'),
+            'items'      => $items,
+        ]);
+    }
 }
