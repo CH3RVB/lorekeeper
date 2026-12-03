@@ -251,11 +251,10 @@ class User extends Authenticatable implements MustVerifyEmail {
         return $this->hasMany(UserUnlockedLimit::class);
     }
 
-         /**
+    /**
      * Get the user's completed collections.
      */
-    public function milestones()
-    {
+    public function milestones() {
         return $this->belongsToMany(Milestone::class, 'user_milestones')->withPivot('id', 'milestone_id');
     }
 
@@ -807,9 +806,7 @@ class User extends Authenticatable implements MustVerifyEmail {
         });
     }
 
-     public function getIncompletedMilestonesAttribute()
-    {
-        return Milestone::visible()->whereNotIn('id', UserMilestone::where('user_id',$this->id)->pluck('milestone_id')->unique());
-
+    public function getIncompletedMilestonesAttribute() {
+        return Milestone::visible()->whereNotIn('id', UserMilestone::where('user_id', $this->id)->pluck('milestone_id')->unique());
     }
 }

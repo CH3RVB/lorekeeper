@@ -659,12 +659,11 @@ class WorldController extends Controller {
     }
 
     /**
- * Shows the milestones page.
- *
- * @return \Illuminate\Contracts\Support\Renderable
- */
-    public function getMilestones(Request $request)
-    {
+     * Shows the milestones page.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getMilestones(Request $request) {
         $query = Milestone::visible(Auth::user() ?? null);
 
         $data = $request->only(['milestone', 'category_id', 'subcategory_id', 'milestone_type', 'sort']);
@@ -688,7 +687,7 @@ class WorldController extends Controller {
         */
 
         if (isset($data['milestone'])) {
-            $query->where('milestone', 'LIKE', '%' . $data['milestone'] . '%');
+            $query->where('milestone', 'LIKE', '%'.$data['milestone'].'%');
         }
 
         if (isset($data['milestone_type'])) {
@@ -717,7 +716,7 @@ class WorldController extends Controller {
             $query->sortAlphabetical();
         }
 
-        $mss    = config('lorekeeper.milestones');
+        $mss = config('lorekeeper.milestones');
         $result = [];
         foreach ($mss as $ms => $msData) {
             $result[$ms] = $msData['name'];
@@ -737,51 +736,48 @@ class WorldController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getMilestone($id)
-    {
+    public function getMilestone($id) {
         $milestone = Milestone::where('id', $id)->visible(Auth::user() ?? null)->first();
 
-        if (! $milestone) {
+        if (!$milestone) {
             abort(404);
         }
-        if ($milestone->category && ! $milestone->category->is_visible) {
-            if (Auth::check() ? ! Auth::user()->isStaff : true) {
+        if ($milestone->category && !$milestone->category->is_visible) {
+            if (Auth::check() ? !Auth::user()->isStaff : true) {
                 abort(404);
             }
         }
 
         return view('world.milestone_page', ['milestone' => $milestone]);
-
     }
 
     /**
-     * get milestone categories for search and creation
+     * get milestone categories for search and creation.
      */
-    public function getMilestoneCategory(Request $request)
-    {
+    public function getMilestoneCategory(Request $request) {
         $type = $request->input('type');
         if ($type) {
             // get base modal from type using asset helper
             $model = getAssetModelString(strtolower($type));
 
-            //is admin panel
+            // is admin panel
             $create = $request->input('create');
             // check if categories exist for this model ($model.'Category')
-            $categoryClass = $model . 'Category';
+            $categoryClass = $model.'Category';
 
-            $conf = config('lorekeeper.milestones.' . $type);
+            $conf = config('lorekeeper.milestones.'.$type);
             if (class_exists($categoryClass)) {
                 $categories = $categoryClass::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray();
             } elseif ($conf && isset($conf['path'])) {
-                $path = $conf['path'] . 'Category';
-                //check if path is defined to get from
+                $path = $conf['path'].'Category';
+                // check if path is defined to get from
                 if (class_exists($path)) {
                     $categories = $path::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray();
                 }
             }
         }
-        //failsafe
-        if (! isset($categories)) {
+        // failsafe
+        if (!isset($categories)) {
             $categories = [null => 'No Category'];
         }
         if (isset($create) && $create) {

@@ -123,24 +123,21 @@ class RewardManager extends Service {
     /**
      * Grant rewards.
      *
-     * @param \App\Models\User\User $user
-     * @param mixed                 $object
-     * @param mixed                 $recipient
-     * @param mixed                 $isCharacter
-     * @param mixed                 $data
+     * @param User  $user
+     * @param mixed $object
+     * @param mixed $data
      *
      * @return mixed
      */
-    public function grantDynamicRewards($object, $user, $data = null)
-    {
+    public function grantDynamicRewards($object, $user, $data = null) {
         DB::beginTransaction();
 
         try {
-            if (! $object) {
+            if (!$object) {
                 throw new \Exception('Invalid object.');
             }
 
-            if (! $user) {
+            if (!$user) {
                 throw new \Exception('Invalid user.');
             }
 
@@ -151,32 +148,32 @@ class RewardManager extends Service {
                 }
 
                 // Distribute user rewards
-                if (! ($userRewards = fillUserAssets($userAssets, null, $user, $data['log_type'], $data['log_data']))) {
+                if (!($userRewards = fillUserAssets($userAssets, null, $user, $data['log_type'], $data['log_data']))) {
                     throw new \Exception('Failed to distribute rewards to user.');
                 }
 
                 if (isset($data['flash_rewards']) && $data['flash_rewards'] == 1) {
-                    flash((isset($data['reward_prefix']) ? $data['reward_prefix'] . ': ' : 'You have received: ') . createRewardsString($userRewards))->success();
+                    flash((isset($data['reward_prefix']) ? $data['reward_prefix'].': ' : 'You have received: ').createRewardsString($userRewards))->success();
                 }
             }
 
             if (count($object->characterRewards)) {
-                if (! $data || ! isset($data['character_id']) || ! empty($data['character_id']) || ! count($data['character_id'])) {
-                        throw new \Exception('A character must be selected or attached to complete this action.');
-                    }
-                    $character = Character::find($data['character_id']);
+                if (!$data || !isset($data['character_id']) || !empty($data['character_id']) || !count($data['character_id'])) {
+                    throw new \Exception('A character must be selected or attached to complete this action.');
+                }
+                $character = Character::find($data['character_id']);
                 $characterAssets = createAssetsArray(true);
                 foreach ($object->characterRewards as $cReward) {
                     addAsset($characterAssets, $cReward->reward, $cReward->quantity);
                 }
 
                 // Distribute user rewards
-                if (! ($characterRewards = fillCharacterAssets($characterAssets, null, $character, $data['log_type'], $data['log_data']))) {
+                if (!($characterRewards = fillCharacterAssets($characterAssets, null, $character, $data['log_type'], $data['log_data']))) {
                     throw new \Exception('Failed to distribute rewards to character.');
                 }
 
                 if (isset($data['flash_rewards']) && $data['flash_rewards'] == 1) {
-                    flash((isset($data['reward_prefix']) ? $data['reward_prefix'] . ': ' : 'You have received: ') . createRewardsString($characterRewards))->success();
+                    flash((isset($data['reward_prefix']) ? $data['reward_prefix'].': ' : 'You have received: ').createRewardsString($characterRewards))->success();
                 }
 
                 if (isset($data['show_confirm']) && $data['show_confirm'] == 1) {

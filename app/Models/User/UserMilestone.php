@@ -2,27 +2,18 @@
 
 namespace App\Models\User;
 
-use App\Models\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Milestone;
+use App\Models\Model;
 
-class UserMilestone extends Model
-{
+class UserMilestone extends Model {
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
     protected $fillable = [
-        'milestone_id', 'user_id'
+        'milestone_id', 'user_id',
     ];
-
-    /**
-     * Whether the model contains timestamps to be saved and updated.
-     *
-     * @var string
-     */
-    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -30,6 +21,13 @@ class UserMilestone extends Model
      * @var string
      */
     protected $table = 'user_milestones';
+
+    /**
+     * Whether the model contains timestamps to be saved and updated.
+     *
+     * @var string
+     */
+    public $timestamps = true;
 
     /**********************************************************************************************
 
@@ -39,16 +37,14 @@ class UserMilestone extends Model
     /**
      * Get the user who owns the milestone.
      */
-    public function user()
-    {
+    public function user() {
         return $this->belongsTo(User::class);
     }
 
     /**
      * Get the milestone associated with this user.
      */
-    public function milestone()
-    {
+    public function milestone() {
         return $this->belongsTo(Milestone::class);
     }
 
@@ -62,8 +58,7 @@ class UserMilestone extends Model
      *
      * @return string
      */
-    public function getAssetTypeAttribute()
-    {
+    public function getAssetTypeAttribute() {
         return 'user_milestone';
     }
 }

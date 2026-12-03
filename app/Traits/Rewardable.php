@@ -16,7 +16,7 @@ trait Rewardable {
         return $this->rewards->count() !== 0;
     }
 
-            public function characterRewards() {
+    public function characterRewards() {
         return $this->morphMany(Reward::class, 'rewardable', 'object_model', 'object_id')->where('rewardable_recipient', 'Character');
     }
 
