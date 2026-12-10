@@ -291,6 +291,10 @@ class ItemService extends Service
         if(!isset($data['is_released']) && Config::get('lorekeeper.extensions.item_entry_expansion.extra_fields')) $data['is_released'] = 0;
         else $data['is_released'] = 1;
 
+        if (! isset($data['is_pixel'])) {
+            $data['is_pixel'] = 0;
+        }
+
         if(isset($data['remove_image']))
         {
             if($item && $item->has_image && $data['remove_image'])
