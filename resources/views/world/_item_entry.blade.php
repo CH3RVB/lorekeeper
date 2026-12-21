@@ -67,6 +67,12 @@
                     @endforeach
                 </div>
             </div>
+            <div class="col-md-5 col-md">
+                <div class="row">
+                    @include('widgets._tags', ['object' => $item])
+                </div>
+            </div>
+
         </div>
         <div class="world-entry-text">
             @if (isset($item->reference) && $item->reference && config('lorekeeper.extensions.item_entry_expansion.extra_fields'))

@@ -120,6 +120,10 @@ Route::group(['prefix' => 'world'], function () {
     Route::get('traits/{id}', 'WorldController@getFeature');
     Route::get('traits/modal/{id}', 'WorldController@getFeatureDetail')->where(['id' => '[0-9]+']);
     Route::get('character-categories', 'WorldController@getCharacterCategories');
+
+    Route::get('tags', 'WorldController@getTags');
+    Route::get('tags/{tag}', 'WorldController@getTag');
+    Route::get('get-tags', 'WorldController@getAllTags');
 });
 
 Route::group(['prefix' => 'prompts'], function () {

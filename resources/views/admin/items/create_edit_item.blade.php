@@ -134,6 +134,8 @@
 
     {!! Form::close() !!}
 
+    @include('widgets._add_tags', ['object' => $item, 'info' => '<p>These tags are for organizational purposes and are completely separate to the tags below.</p>'])
+
     @if ($item->id)
         <h3>Item Tags</h3>
         <p>Item tags indicate extra functionality for the item. Click on the edit button to edit the specific item tag's data.</p>

@@ -509,3 +509,9 @@ Route::group(['prefix' => 'limits', 'middleware' => 'power:manage_data'], functi
 Route::group(['prefix' => 'rewards', 'middleware' => 'power:manage_data'], function () {
     Route::post('/', 'RewardController@postPopulateRewards');
 });
+
+
+// TAGGING
+Route::group(['prefix' => 'tags', 'middleware' => 'power:manage_data'], function () {
+    Route::post('/', 'TagController@postCreateEditTags');
+});

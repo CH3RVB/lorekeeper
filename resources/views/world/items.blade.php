@@ -26,6 +26,14 @@
                 </div>
             @endif
         </div>
+        <div class="ml-auto w-50 justify-content-end form-group mb-3">
+            {!! Form::select('modelTags[]', $tags, Request::get('modelTags'), [
+                'id' => 'tagList',
+                'class' => 'form-control',
+                'multiple',
+                'placeholder' => 'Tag(s)',
+            ]) !!}
+        </div>
         <div class="form-inline justify-content-end">
             <div class="form-group ml-3 mb-3">
                 {!! Form::select(
@@ -59,4 +67,13 @@
     {!! $items->render() !!}
 
     <div class="text-center mt-4 small text-muted">{{ $items->total() }} result{{ $items->total() == 1 ? '' : 's' }} found.</div>
+@endsection
+@section('scripts')
+    <script>
+        $(document).ready(function() {
+            $('#tagList').selectize({
+                maxItems: 10
+            });
+        });
+    </script>
 @endsection
