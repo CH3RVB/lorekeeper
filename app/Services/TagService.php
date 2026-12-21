@@ -2,13 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\Limit\DynamicLimit;
 use App\Models\ModelTag;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class TagService extends Service {
-
     /*
     |--------------------------------------------------------------------------
     | Tag Service
@@ -49,7 +47,7 @@ class TagService extends Service {
                     $t = new ModelTag([
                         'object_model'     => $object_model,
                         'object_id'        => $object_id,
-                        'tag'       => $tag,
+                        'tag'              => $tag,
                     ]);
 
                     if (!$t->save()) {
