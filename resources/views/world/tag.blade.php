@@ -20,7 +20,7 @@
                     @break
 
                     @default
-                        <p class="alert alert-danger">Hrm, it seems like the page wasn't configured to have a visible <strong>{{class_basename($model->object_model)}}</strong> entry. </p>
+                        <p class="alert alert-danger">Hrm, it seems like the page wasn't configured to have a visible <strong>{{ class_basename($model->object_model) }}</strong> entry. </p>
                     @break
                 @endswitch
             </div>

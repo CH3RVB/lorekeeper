@@ -11,7 +11,7 @@
                 view a list of all models with a given tag, and search by them.
             </p>
 
-             {!! isset($info) ? '<div class="alert alert-info">' . $info . '</div>' : '' !!}
+            {!! isset($info) ? '<div class="alert alert-info">' . $info . '</div>' : '' !!}
 
             @if (in_array(\App\Traits\Taggable::class, class_uses_recursive(get_class($object))))
                 <div class="form-group">
