@@ -121,7 +121,7 @@ class ModelTag extends Model
     public function listTags()
     {
 
-         $query = ModelTag::pluck('tag')->unique();
+        $query = ModelTag::pluck('tag')->unique();
 
         $tags = [];
         foreach ($query as $tag) {

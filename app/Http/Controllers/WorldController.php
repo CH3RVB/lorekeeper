@@ -726,9 +726,13 @@ class WorldController extends Controller
             }
         });
 
+        //get info model, if it exists
+        $info = tagInfo($tag);
+
         return view('world.tag', [
             'tag'    => $tag,
             'models' => $models->paginate(20),
+            'info' => $info
         ]);
     }
 

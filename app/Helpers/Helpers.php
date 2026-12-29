@@ -9,6 +9,8 @@
 |
 */
 
+use App\Models\ModelTagInfo;
+
 /**
  * Returns class name if the current URL corresponds to the given path.
  *
@@ -630,4 +632,16 @@ function getLimitData() {
     }
 
     return $limitData;
+}
+
+
+/**
+ * checks if a certain tag has info.
+ *
+ * @param string $tag
+ *
+ * @return mixed
+ */
+function tagInfo($tag) {
+    return ModelTagInfo::where('tag', $tag)->first();
 }
