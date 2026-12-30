@@ -14,10 +14,12 @@
     <div class="text-right mb-3">
         <a class="btn btn-primary" href="{{ url('admin/tags/tag-info/create') }}"><i class="fas fa-plus"></i> Create New Tag Info</a>
     </div>
+
+        {!! $tags->render() !!}
     @if (!count($tags))
         <p>No info found.</p>
     @else
-        <table class="table table-sm source-table">
+        <table class="table table-sm">
             <tbody>
                 @foreach ($tags as $tag)
                     <tr>
@@ -32,6 +34,7 @@
             </tbody>
         </table>
     @endif
+        {!! $tags->render() !!}
 
 @endsection
 

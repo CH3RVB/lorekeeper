@@ -46,7 +46,7 @@ class TagController extends Controller
     public function getIndex()
     {
         return view('admin.tags.tag_info', [
-            'tags' => ModelTagInfo::orderBy('id', 'DESC')->get(),
+            'tags' => ModelTagInfo::orderBy('id', 'DESC')->paginate(20),
         ]);
     }
 
