@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\ModelTag;
@@ -25,14 +26,13 @@ class TagService extends Service {
      * @param mixed     $data
      * @param bool|true $log
      */
-    public function editTags($object_model, $object_id, $data, $log = true)
-    {
+    public function editTags($object_model, $object_id, $data, $log = true) {
         DB::beginTransaction();
 
         try {
             // first delete all tags for the object
             $object = $object_model::find($object_id);
-            if (! $object) {
+            if (!$object) {
                 throw new \Exception('Object not found.');
             }
 
@@ -51,14 +51,14 @@ class TagService extends Service {
                         'tag'              => $tag,
                     ]);
 
-                    if (! $t->save()) {
+                    if (!$t->save()) {
                         throw new \Exception('Failed to save tag.');
                     }
                 }
             }
 
             // log the action
-            if ($log && ! $this->logAdminAction(Auth::user(), 'Edited Tags', 'Edited ' . $object->displayName . ' tags')) {
+            if ($log && !$this->logAdminAction(Auth::user(), 'Edited Tags', 'Edited '.$object->displayName.' tags')) {
                 throw new \Exception('Failed to log admin action.');
             }
 
@@ -84,12 +84,10 @@ class TagService extends Service {
      *
      * @return bool|ModelTagInfo
      */
-    public function createTagInfo($data, $user)
-    {
+    public function createTagInfo($data, $user) {
         DB::beginTransaction();
 
         try {
-
             if (isset($data['description']) && $data['description']) {
                 $data['parsed_description'] = parse($data['description']);
             }
@@ -101,7 +99,7 @@ class TagService extends Service {
             $tag = ModelTagInfo::create($data);
 
             // log the action
-            if (! $this->logAdminAction($user, 'Created Tag Info', 'Created ' . $tag->displayName)) {
+            if (!$this->logAdminAction($user, 'Created Tag Info', 'Created '.$tag->displayName)) {
                 throw new \Exception('Failed to log admin action.');
             }
 
@@ -116,18 +114,16 @@ class TagService extends Service {
     /**
      * Update a tag.
      *
-     * @param ModelTagInfo             $tag
+     * @param ModelTagInfo          $tag
      * @param array                 $data
      * @param \App\Models\User\User $user
      *
      * @return bool|ModelTagInfo
      */
-    public function updateTagInfo($tag, $data, $user)
-    {
+    public function updateTagInfo($tag, $data, $user) {
         DB::beginTransaction();
 
         try {
-
             if (isset($data['description']) && $data['description']) {
                 $data['parsed_description'] = parse($data['description']);
             }
@@ -139,7 +135,7 @@ class TagService extends Service {
             $tag->update($data);
 
             // log the action
-            if (! $this->logAdminAction($user, 'Updated Tag Info', 'Updated ' . $tag->displayName)) {
+            if (!$this->logAdminAction($user, 'Updated Tag Info', 'Updated '.$tag->displayName)) {
                 throw new \Exception('Failed to log admin action.');
             }
 
@@ -155,16 +151,16 @@ class TagService extends Service {
      * Delete a tag.
      *
      * @param ModelTagInfo $tag
+     * @param mixed        $user
      *
      * @return bool
      */
-    public function deleteTagInfo($tag, $user)
-    {
+    public function deleteTagInfo($tag, $user) {
         DB::beginTransaction();
 
         try {
             // log the action
-            if (! $this->logAdminAction($user, 'Deleted Tag Info', 'Deleted ' . $tag->tag)) {
+            if (!$this->logAdminAction($user, 'Deleted Tag Info', 'Deleted '.$tag->tag)) {
                 throw new \Exception('Failed to log admin action.');
             }
             $tag->delete();

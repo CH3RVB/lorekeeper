@@ -1,18 +1,15 @@
 <?php
+
 namespace App\Models;
 
-use App\Models\Model;
-
-class ModelTagInfo extends Model
-{
-
+class ModelTagInfo extends Model {
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
     protected $fillable = [
-        'description', 'parsed_description', 'tag','color'
+        'description', 'parsed_description', 'tag', 'color',
     ];
 
     /**
@@ -29,9 +26,9 @@ class ModelTagInfo extends Model
      */
     public $timestamps = false;
 
-     /**********************************************************************************************
+    /**********************************************************************************************
 
-        ACCESSORS
+       ACCESSORS
 
     **********************************************************************************************/
 
@@ -40,9 +37,8 @@ class ModelTagInfo extends Model
      *
      * @return string
      */
-    public function getUrlAttribute()
-    {
-        return url('world/tags/' . str_replace(' ', '_', $this->tag));
+    public function getUrlAttribute() {
+        return url('world/tags/'.str_replace(' ', '_', $this->tag));
     }
 
     /**
@@ -50,9 +46,8 @@ class ModelTagInfo extends Model
      *
      * @return string
      */
-    public function getDisplayNameAttribute()
-    {
-        return '<a href="' . $this->url . '">' . $this->tag . '</a>';
+    public function getDisplayNameAttribute() {
+        return '<a href="'.$this->url.'">'.$this->tag.'</a>';
     }
 
     /**

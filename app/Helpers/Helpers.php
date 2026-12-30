@@ -634,7 +634,6 @@ function getLimitData() {
     return $limitData;
 }
 
-
 /**
  * checks if a certain tag has info.
  *

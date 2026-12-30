@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -7,17 +8,13 @@ use App\Services\TagService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class TagController extends Controller
-{
+class TagController extends Controller {
     /**
      * Creates or edits an object's tags.
      *
-     * @param TagService $service
-     *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postCreateEditTags(Request $request, TagService $service)
-    {
+    public function postCreateEditTags(Request $request, TagService $service) {
         $data = $request->only([
             'object_model', 'object_id', 'tags',
         ]);
@@ -43,8 +40,7 @@ class TagController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getIndex()
-    {
+    public function getIndex() {
         return view('admin.tags.tag_info', [
             'tags' => ModelTagInfo::orderBy('id', 'DESC')->paginate(20),
         ]);
@@ -55,8 +51,7 @@ class TagController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getCreateTagInfo()
-    {
+    public function getCreateTagInfo() {
         return view('admin.tags.create_edit_tag_info', [
             'tag' => new ModelTagInfo,
         ]);
@@ -69,10 +64,9 @@ class TagController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getEditTagInfo($id)
-    {
+    public function getEditTagInfo($id) {
         $tag = ModelTagInfo::find($id);
-        if (! $tag) {
+        if (!$tag) {
             abort(404);
         }
 
@@ -84,21 +78,18 @@ class TagController extends Controller
     /**
      * Creates or edits a tag.
      *
-     * @param TagService $service
-     * @param int|null                $id
+     * @param int|null $id
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postCreateEditTagInfo(Request $request, TagService $service, $id = null)
-    {
-
-        $data = $request->only(['tag', 'description','color',]);
+    public function postCreateEditTagInfo(Request $request, TagService $service, $id = null) {
+        $data = $request->only(['tag', 'description', 'color']);
         if ($id && $service->updateTagInfo(ModelTagInfo::find($id), $data, Auth::user())) {
             flash('Tag updated successfully.')->success();
-        } elseif (! $id && ($tag = $service->createTagInfo($data, Auth::user()))) {
+        } elseif (!$id && ($tag = $service->createTagInfo($data, Auth::user()))) {
             flash('Tag created successfully.')->success();
 
-            return redirect()->to('admin/tags/tag-info/edit/' . $tag->id);
+            return redirect()->to('admin/tags/tag-info/edit/'.$tag->id);
         } else {
             foreach ($service->errors()->getMessages()['error'] as $error) {
                 flash($error)->error();
@@ -115,8 +106,7 @@ class TagController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getDeleteTagInfo($id)
-    {
+    public function getDeleteTagInfo($id) {
         $tag = ModelTagInfo::find($id);
 
         return view('admin.tags._delete_tag_info', [
@@ -127,13 +117,11 @@ class TagController extends Controller
     /**
      * Deletes an tag.
      *
-     * @param TagService $service
-     * @param int                     $id
+     * @param int $id
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postDeleteTagInfo(Request $request, TagService $service, $id)
-    {
+    public function postDeleteTagInfo(Request $request, TagService $service, $id) {
         if ($id && $service->deleteTagInfo(ModelTagInfo::find($id), Auth::user())) {
             flash('Tag deleted successfully.')->success();
         } else {
