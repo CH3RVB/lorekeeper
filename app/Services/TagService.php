@@ -6,9 +6,7 @@ use App\Models\ModelTagInfo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-class TagService extends Service
-{
-
+class TagService extends Service {
     /*
     |--------------------------------------------------------------------------
     | Tag Service
@@ -48,9 +46,9 @@ class TagService extends Service
             if (isset($data['tags'])) {
                 foreach (explode(',', $data['tags']) as $tag) {
                     $t = new ModelTag([
-                        'object_model' => $object_model,
-                        'object_id'    => $object_id,
-                        'tag'          => $tag,
+                        'object_model'     => $object_model,
+                        'object_id'        => $object_id,
+                        'tag'              => $tag,
                     ]);
 
                     if (! $t->save()) {

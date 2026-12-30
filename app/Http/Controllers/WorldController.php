@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Character\CharacterCategory;
@@ -17,8 +18,7 @@ use App\Models\User\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class WorldController extends Controller
-{
+class WorldController extends Controller {
     /*
     |--------------------------------------------------------------------------
     | World Controller
@@ -34,8 +34,7 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getIndex()
-    {
+    public function getIndex() {
         return view('world.index');
     }
 
@@ -44,12 +43,11 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getCurrencyCategories(Request $request)
-    {
+    public function getCurrencyCategories(Request $request) {
         $query = CurrencyCategory::query();
-        $name  = $request->get('name');
+        $name = $request->get('name');
         if ($name) {
-            $query->where('name', 'LIKE', '%' . $name . '%');
+            $query->where('name', 'LIKE', '%'.$name.'%');
         }
 
         return view('world.currency_categories', [
@@ -62,8 +60,7 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getCurrencies(Request $request)
-    {
+    public function getCurrencies(Request $request) {
         $query = Currency::query()->visible(Auth::user() ?? null)->with('category')->where(function ($query) {
             $query->whereHas('category', function ($query) {
                 $query->visible(Auth::user() ?? null);
@@ -73,7 +70,7 @@ class WorldController extends Controller
         $data = $request->only(['currency_category_id', 'name', 'sort']);
         if (isset($data['name'])) {
             $query->where(function ($query) use ($data) {
-                $query->where('name', 'LIKE', '%' . $data['name'] . '%')->orWhere('abbreviation', 'LIKE', '%' . $data['name'] . '%');
+                $query->where('name', 'LIKE', '%'.$data['name'].'%')->orWhere('abbreviation', 'LIKE', '%'.$data['name'].'%');
             });
         }
         if (isset($data['currency_category_id'])) {
@@ -117,12 +114,11 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getRarities(Request $request)
-    {
+    public function getRarities(Request $request) {
         $query = Rarity::query();
-        $name  = $request->get('name');
+        $name = $request->get('name');
         if ($name) {
-            $query->where('name', 'LIKE', '%' . $name . '%');
+            $query->where('name', 'LIKE', '%'.$name.'%');
         }
 
         return view('world.rarities', [
@@ -135,8 +131,7 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getSpecieses(Request $request)
-    {
+    public function getSpecieses(Request $request) {
         $query = Species::query();
 
         if (config('lorekeeper.extensions.visual_trait_index.enable_species_index')) {
@@ -146,7 +141,7 @@ class WorldController extends Controller
         $data = $request->only(['name', 'sort']);
 
         if (isset($data['name'])) {
-            $query->where('name', 'LIKE', '%' . $data['name'] . '%');
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
         if (isset($data['sort'])) {
             switch ($data['sort']) {
@@ -185,16 +180,15 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getSubtypes(Request $request)
-    {
+    public function getSubtypes(Request $request) {
         $query = Subtype::query()->with('species');
-        $data  = $request->only(['species_id', 'name', 'sort']);
+        $data = $request->only(['species_id', 'name', 'sort']);
 
         if (isset($data['species_id']) && $data['species_id'] != 'none') {
             $query->where('species_id', $data['species_id']);
         }
         if (isset($data['name'])) {
-            $query->where('name', 'LIKE', '%' . $data['name'] . '%');
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
 
         if (isset($data['sort'])) {
@@ -236,12 +230,11 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getItemCategories(Request $request)
-    {
+    public function getItemCategories(Request $request) {
         $query = ItemCategory::query();
-        $name  = $request->get('name');
+        $name = $request->get('name');
         if ($name) {
-            $query->where('name', 'LIKE', '%' . $name . '%');
+            $query->where('name', 'LIKE', '%'.$name.'%');
         }
 
         return view('world.item_categories', [
@@ -254,12 +247,11 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getFeatureCategories(Request $request)
-    {
+    public function getFeatureCategories(Request $request) {
         $query = FeatureCategory::query();
-        $name  = $request->get('name');
+        $name = $request->get('name');
         if ($name) {
-            $query->where('name', 'LIKE', '%' . $name . '%');
+            $query->where('name', 'LIKE', '%'.$name.'%');
         }
 
         return view('world.feature_categories', [
@@ -272,8 +264,7 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getFeatures(Request $request)
-    {
+    public function getFeatures(Request $request) {
         $query = Feature::visible(Auth::user() ?? null)->with('category', 'rarity', 'species', 'subtypes');
 
         $data = $request->only(['rarity_id', 'feature_category_id', 'species_id', 'subtype_id', 'name', 'sort']);
@@ -307,7 +298,7 @@ class WorldController extends Controller
             }
         }
         if (isset($data['name'])) {
-            $query->where('name', 'LIKE', '%' . $data['name'] . '%');
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
 
         if (isset($data['sort'])) {
@@ -360,30 +351,29 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getSpeciesFeatures($id)
-    {
+    public function getSpeciesFeatures($id) {
         $categories = FeatureCategory::orderBy('sort', 'DESC')->get();
-        $rarities   = Rarity::orderBy('sort', 'ASC')->get();
+        $rarities = Rarity::orderBy('sort', 'ASC')->get();
 
         $species = Species::visible(Auth::user() ?? null)->where('id', $id)->first();
-        if (! $species) {
+        if (!$species) {
             abort(404);
         }
-        if (! config('lorekeeper.extensions.visual_trait_index.enable_species_index')) {
+        if (!config('lorekeeper.extensions.visual_trait_index.enable_species_index')) {
             abort(404);
         }
 
         $features = $species->features()->visible(Auth::user() ?? null)->with('rarity', 'subtypes');
         $features = count($categories) ?
-        $features->orderByRaw('FIELD(feature_category_id,' . implode(',', $categories->pluck('id')->toArray()) . ')') :
+        $features->orderByRaw('FIELD(feature_category_id,'.implode(',', $categories->pluck('id')->toArray()).')') :
         $features;
-        $features = $features->orderByRaw('FIELD(rarity_id,' . implode(',', $rarities->pluck('id')->toArray()) . ')')
+        $features = $features->orderByRaw('FIELD(rarity_id,'.implode(',', $rarities->pluck('id')->toArray()).')')
             ->orderBy('has_image', 'DESC')
             ->orderBy('name')
             ->get()
             ->filter(function ($feature) {
-                if (! $feature->subtypes->isEmpty()) {
-                    return ! $feature->subtypes->where('is_visible', true)->isEmpty();
+                if (!$feature->subtypes->isEmpty()) {
+                    return !$feature->subtypes->where('is_visible', true)->isEmpty();
                 }
 
                 return true;
@@ -405,36 +395,35 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getSubtypeFeatures($id, Request $request)
-    {
-        $categories    = FeatureCategory::orderBy('sort', 'DESC')->get();
-        $rarities      = Rarity::orderBy('sort', 'ASC')->get();
+    public function getSubtypeFeatures($id, Request $request) {
+        $categories = FeatureCategory::orderBy('sort', 'DESC')->get();
+        $rarities = Rarity::orderBy('sort', 'ASC')->get();
         $speciesBasics = $request->get('add_basics');
-        $subtype       = Subtype::visible(Auth::user() ?? null)->where('id', $id)->first();
-        $species       = Species::visible(Auth::user() ?? null)->where('id', $subtype->species->id)->first();
-        if (! $subtype) {
+        $subtype = Subtype::visible(Auth::user() ?? null)->where('id', $id)->first();
+        $species = Species::visible(Auth::user() ?? null)->where('id', $subtype->species->id)->first();
+        if (!$subtype) {
             abort(404);
         }
-        if (! config('lorekeeper.extensions.visual_trait_index.enable_subtype_index')) {
+        if (!config('lorekeeper.extensions.visual_trait_index.enable_subtype_index')) {
             abort(404);
         }
 
         $features = $speciesBasics ? $species : $subtype;
         $features = $features->features()->visible(Auth::user() ?? null);
         $features = count($categories) ?
-        $features->orderByRaw('FIELD(feature_category_id,' . implode(',', $categories->pluck('id')->toArray()) . ')') :
+        $features->orderByRaw('FIELD(feature_category_id,'.implode(',', $categories->pluck('id')->toArray()).')') :
         $features;
-        $features = $features->orderByRaw('FIELD(rarity_id,' . implode(',', $rarities->pluck('id')->toArray()) . ')')
+        $features = $features->orderByRaw('FIELD(rarity_id,'.implode(',', $rarities->pluck('id')->toArray()).')')
             ->orderBy('has_image', 'DESC')
             ->orderBy('name')
             ->get();
 
-        if (! $speciesBasics) {
+        if (!$speciesBasics) {
             $features = $features->groupBy(['feature_category_id', 'id']);
         } else {
             $features = $features
                 ->filter(function ($feature) use ($subtype) {
-                    return $feature->subtypes->isEmpty() || ! $feature->subtypes->where('id', $subtype->id)->isEmpty();
+                    return $feature->subtypes->isEmpty() || !$feature->subtypes->where('id', $subtype->id)->isEmpty();
                 })
                 ->groupBy(['feature_category_id', 'id']);
         }
@@ -452,22 +441,21 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getUniversalFeatures(Request $request)
-    {
+    public function getUniversalFeatures(Request $request) {
         $categories = FeatureCategory::orderBy('sort', 'DESC')->get();
-        $rarities   = Rarity::orderBy('sort', 'ASC')->get();
+        $rarities = Rarity::orderBy('sort', 'ASC')->get();
 
-        if (! config('lorekeeper.extensions.visual_trait_index.enable_universal_index')) {
+        if (!config('lorekeeper.extensions.visual_trait_index.enable_universal_index')) {
             abort(404);
         }
 
         $features = Feature::whereNull('species_id')
             ->visible(Auth::user() ?? null);
         $features = count($categories) ?
-        $features->orderByRaw('FIELD(feature_category_id,' . implode(',', $categories->pluck('id')->toArray()) . ')') :
+        $features->orderByRaw('FIELD(feature_category_id,'.implode(',', $categories->pluck('id')->toArray()).')') :
         $features;
         $features = count($rarities) ?
-        $features->orderByRaw('FIELD(rarity_id,' . implode(',', $rarities->pluck('id')->toArray()) . ')') :
+        $features->orderByRaw('FIELD(rarity_id,'.implode(',', $rarities->pluck('id')->toArray()).')') :
         $features;
 
         $features = $features
@@ -489,11 +477,10 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getFeature($id)
-    {
+    public function getFeature($id) {
         $feature = Feature::visible(Auth::user() ?? null)->where('id', $id)->with('species', 'subtypes', 'rarity')->first();
 
-        if (! $feature) {
+        if (!$feature) {
             abort(404);
         }
 
@@ -509,11 +496,10 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getFeatureDetail($id)
-    {
+    public function getFeatureDetail($id) {
         $feature = Feature::visible(Auth::user() ?? null)->where('id', $id)->with('species', 'subtypes', 'rarity')->first();
 
-        if (! $feature) {
+        if (!$feature) {
             abort(404);
         }
 
@@ -527,19 +513,18 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getKitchenSinkFeatures(Request $request)
-    {
+    public function getKitchenSinkFeatures(Request $request) {
         $categories = FeatureCategory::orderBy('sort', 'DESC')->get();
-        $rarities   = Rarity::orderBy('sort', 'ASC')->get();
+        $rarities = Rarity::orderBy('sort', 'ASC')->get();
 
         $features = Feature::visible(Auth::user() ?? null);
 
         $features = count($categories) ?
-        $features->orderByRaw('FIELD(feature_category_id,' . implode(',', $categories->pluck('id')->toArray()) . ')') :
+        $features->orderByRaw('FIELD(feature_category_id,'.implode(',', $categories->pluck('id')->toArray()).')') :
         $features;
 
         $features = count($rarities) ?
-        $features->orderByRaw('FIELD(rarity_id,' . implode(',', $rarities->pluck('id')->toArray()) . ')') :
+        $features->orderByRaw('FIELD(rarity_id,'.implode(',', $rarities->pluck('id')->toArray()).')') :
         $features;
 
         $features = $features
@@ -560,8 +545,7 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getItems(Request $request)
-    {
+    public function getItems(Request $request) {
         $query = Item::with('category')->released(Auth::user() ?? null);
 
         if (config('lorekeeper.extensions.item_entry_expansion.extra_fields')) {
@@ -582,7 +566,7 @@ class WorldController extends Controller
             }
         }
         if (isset($data['name'])) {
-            $query->where('name', 'LIKE', '%' . $data['name'] . '%');
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
         if (isset($data['artist'])) {
             $query->where('artist_id', $data['artist']);
@@ -640,8 +624,7 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getItem($id)
-    {
+    public function getItem($id) {
         $item = Item::where('id', $id)->released(Auth::user() ?? null)->with('category');
 
         if (config('lorekeeper.extensions.item_entry_expansion.extra_fields')) {
@@ -650,11 +633,11 @@ class WorldController extends Controller
 
         $item = $item->first();
 
-        if (! $item) {
+        if (!$item) {
             abort(404);
         }
-        if ($item->category && ! $item->category->is_visible) {
-            if (Auth::check() ? ! Auth::user()->isStaff : true) {
+        if ($item->category && !$item->category->is_visible) {
+            if (Auth::check() ? !Auth::user()->isStaff : true) {
                 abort(404);
             }
         }
@@ -669,13 +652,12 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getCharacterCategories(Request $request)
-    {
+    public function getCharacterCategories(Request $request) {
         $query = CharacterCategory::query()->with('sublist');
 
         $name = $request->get('name');
         if ($name) {
-            $query->where('name', 'LIKE', '%' . $name . '%')->orWhere('code', 'LIKE', '%' . $name . '%');
+            $query->where('name', 'LIKE', '%'.$name.'%')->orWhere('code', 'LIKE', '%'.$name.'%');
         }
 
         return view('world.character_categories', [
@@ -686,14 +668,11 @@ class WorldController extends Controller
     /**
      * Shows the tags page.
      *
-     * @param string $tag
-     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getTags(Request $request)
-    {
+    public function getTags(Request $request) {
         return view('world.tags', [
-            'tags' => (new ModelTag())->listTags(),
+            'tags' => (new ModelTag)->listTags(),
         ]);
     }
 
@@ -704,17 +683,15 @@ class WorldController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getTag(Request $request, $tag)
-    {
-
+    public function getTag(Request $request, $tag) {
         $user = Auth::user() ?? null;
 
-        //there's probably a cleaner way to do this?
+        // there's probably a cleaner way to do this?
         $models = ModelTag::where('tag', $tag)->get()->filter(function ($tag) use ($user) {
             switch ($tag->object_model) {
                 case get_class(new Item):
-                    //do scopes work in here?? i don't think so???
-                    if(!$tag->taggable->is_released){
+                    // do scopes work in here?? i don't think so???
+                    if (!$tag->taggable->is_released) {
                         return $user && $user->hasPower('edit_data');
                     }
 
@@ -741,14 +718,14 @@ class WorldController extends Controller
      *
      * @return string
      */
-    public function getAllTags()
-    {
+    public function getAllTags() {
         $query = ModelTag::pluck('tag')->unique();
 
         $tags = [];
         foreach ($query as $tag) {
             $tags[] = ['tag' => $tag];
         }
+
         return json_encode($tags);
     }
 }

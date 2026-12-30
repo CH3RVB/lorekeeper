@@ -1,11 +1,8 @@
 <?php
+
 namespace App\Models;
 
-use App\Models\Model;
-
-class ModelTag extends Model
-{
-
+class ModelTag extends Model {
     /**
      * The attributes that are mass assignable.
      *
@@ -38,16 +35,14 @@ class ModelTag extends Model
     /**
      * Get the object that this tag is attached to as something that morphMany will accept.
      */
-    public function taggable()
-    {
+    public function taggable() {
         return $this->morphTo('taggable', 'object_model', 'object_id');
     }
 
     /**
      * Get the object that this tag is attached to.
      */
-    public function object()
-    {
+    public function object() {
         return $this->morphTo('object', 'object_model', 'object_id');
     }
 
@@ -61,11 +56,11 @@ class ModelTag extends Model
      * Scope a query to only include tags of a specific model.
      *
      * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param mixed                                 $model
      *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeModel($query, $model)
-    {
+    public function scopeModel($query, $model) {
         return $query->where('object_model', $model);
     }
 
@@ -73,11 +68,11 @@ class ModelTag extends Model
      * Scope a query to only include tags that have a specific...  tag.
      *
      * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param mixed                                 $tag
      *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeTag($query, $tag)
-    {
+    public function scopeTag($query, $tag) {
         return $query->where('tag', $tag);
     }
 
@@ -92,9 +87,8 @@ class ModelTag extends Model
      *
      * @return string
      */
-    public function getUrlAttribute()
-    {
-        return url('world/tags/' . str_replace(' ', '_', $this->tag));
+    public function getUrlAttribute() {
+        return url('world/tags/'.str_replace(' ', '_', $this->tag));
     }
 
     /**
@@ -102,9 +96,8 @@ class ModelTag extends Model
      *
      * @return string
      */
-    public function getDisplayNameAttribute()
-    {
-        return '<a href="' . $this->url . '">' . $this->tag . '</a>';
+    public function getDisplayNameAttribute() {
+        return '<a href="'.$this->url.'">'.$this->tag.'</a>';
     }
 
     /**********************************************************************************************
@@ -118,15 +111,14 @@ class ModelTag extends Model
      *
      * @return array
      */
-    public function listTags()
-    {
-
-        $query = ModelTag::pluck('tag')->unique();
+    public function listTags() {
+        $query = self::pluck('tag')->unique();
 
         $tags = [];
         foreach ($query as $tag) {
             $tags[$tag] = $tag;
         }
+
         return $tags;
     }
 }
