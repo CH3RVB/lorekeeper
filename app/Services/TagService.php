@@ -136,7 +136,7 @@ class TagService extends Service {
                 $data['color'] = str_replace('#', '', $data['color']);
             }
 
-                        if (isset($data['text_color'])) {
+            if (isset($data['text_color'])) {
                 $data['text_color'] = str_replace('#', '', $data['text_color']);
             }
 
