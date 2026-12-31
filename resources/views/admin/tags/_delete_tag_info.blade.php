@@ -1,5 +1,5 @@
-@if($tag)
-    {!! Form::open(['url' => 'admin/tags/tag-info/delete/'.$tag->id]) !!}
+@if ($tag)
+    {!! Form::open(['url' => 'admin/tags/tag-info/delete/' . $tag->id]) !!}
 
     <p>You are about to delete the tag info <strong>{{ $tag->tag }}</strong>. This is not reversible.</p>
     <p>Are you sure you want to delete <strong>{{ $tag->tag }}</strong>?</p>

@@ -514,7 +514,7 @@ Route::group(['prefix' => 'rewards', 'middleware' => 'power:manage_data'], funct
 Route::group(['prefix' => 'tags', 'middleware' => 'power:manage_data'], function () {
     Route::post('/', 'TagController@postCreateEditTags');
 
-        Route::get('tag-info', 'TagController@getIndex');
+    Route::get('tag-info', 'TagController@getIndex');
     Route::get('tag-info/create', 'TagController@getCreateTagInfo');
     Route::get('tag-info/edit/{id}', 'TagController@getEditTagInfo');
     Route::get('tag-info/delete/{id}', 'TagController@getDeleteTagInfo');
