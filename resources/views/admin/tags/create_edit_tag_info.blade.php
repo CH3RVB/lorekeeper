@@ -22,12 +22,26 @@
         {!! Form::text('tag', $tag->tag, ['class' => 'form-control']) !!}
     </div>
 
-    {!! Form::label('Colour (Hex code; optional)') !!}
-    <div class="input-group cp">
-        {!! Form::text('color', $tag->color, ['class' => 'form-control']) !!}
-        <span class="input-group-append">
-            <span class="input-group-text colorpicker-input-addon"><i></i></span>
-        </span>
+    <div class="row">
+        <div class="col">
+            {!! Form::label('Background Colour (Hex code; optional)') !!}
+            <div class="input-group cp">
+                {!! Form::text('color', $tag->color, ['class' => 'form-control']) !!}
+                <span class="input-group-append">
+                    <span class="input-group-text colorpicker-input-addon"><i></i></span>
+                </span>
+            </div>
+        </div>
+
+        <div class="col">
+            {!! Form::label('Text Colour (Hex code; optional)') !!}
+            <div class="input-group cp">
+                {!! Form::text('text_color', $tag->text_color, ['class' => 'form-control']) !!}
+                <span class="input-group-append">
+                    <span class="input-group-text colorpicker-input-addon"><i></i></span>
+                </span>
+            </div>
+        </div>
     </div>
 
     <div class="form-group">
@@ -45,7 +59,7 @@
     @if ($tag->id)
         <h3>Preview</h3>
         <span class="badge badge-pill badge-primary h5" style="font-size:1.3em; {{ $tag->color ? 'background-color: #' . $tag->color . ';' : '' }}">
-            <a href="{{ $tag->url }}">{{ $tag->tag }}</a>
+            <a href="{{ $tag->url }}" style="{{ $tag->text_color ? 'color: #' . $tag->text_color . ';' : '' }}">{{ $tag->tag }}</a>
         </span>
         <hr class="w-50">
         {!! $tag->parsed_description !!}

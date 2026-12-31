@@ -13,7 +13,7 @@
 
     @foreach ($tags as $tag)
         <span class="badge badge-pill badge-primary h5" style="font-size:1.3em; {{  tagInfo($tag) && tagInfo($tag)->color ? 'background-color: #' . tagInfo($tag)->color . ';' : '' }}">
-            <a href="/world/tags/{{ $tag }}">{{ $tag }}</a>
+            <a href="/world/tags/{{ $tag }}" style="{{ tagInfo($tag) && tagInfo($tag)->text_color ? 'color: #' . tagInfo($tag)->text_color . ';' : '' }}">{{ $tag }}</a>
         </span>
     @endforeach
 @endsection

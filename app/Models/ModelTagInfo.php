@@ -12,7 +12,7 @@ class ModelTagInfo extends Model
      * @var array
      */
     protected $fillable = [
-        'description', 'parsed_description', 'tag','color'
+        'description', 'parsed_description', 'tag','color','text_color',
     ];
 
     /**

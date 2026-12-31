@@ -11,7 +11,7 @@
 
     <p>This is a list of all models with the tag {{ $tag }}.</p>
 
-    @if ($info)
+    @if ($info && isset($info->parsed_description))
     <x-admin-edit title="Info" :object="$info" />
         <hr class="w-50">
         {!! $info->parsed_description !!}

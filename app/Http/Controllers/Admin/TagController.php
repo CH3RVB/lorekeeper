@@ -92,7 +92,7 @@ class TagController extends Controller
     public function postCreateEditTagInfo(Request $request, TagService $service, $id = null)
     {
 
-        $data = $request->only(['tag', 'description','color',]);
+        $data = $request->only(['tag', 'description','color','text_color',]);
         if ($id && $service->updateTagInfo(ModelTagInfo::find($id), $data, Auth::user())) {
             flash('Tag updated successfully.')->success();
         } elseif (! $id && ($tag = $service->createTagInfo($data, Auth::user()))) {
